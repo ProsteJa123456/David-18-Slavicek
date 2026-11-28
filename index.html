@@ -193,7 +193,7 @@ function update(){
   const fl=WH-24;
   if(ball.y+R>fl){ball.y=fl-R;ball.vy*=-.55;ball.vx*=.82;ball.bounces++;
     if(!ball.scored&&!over&&(ball.bounces>=2||Math.abs(ball.vy)<2)){miss++;if(miss===5)toast('Trénink dělá mistra. Pozor na sílu.');next(500)}}
-}
+}}
 function drawHoop(){
   const x=hoop.x,y=hoop.y;
   g.fillStyle='#fff8ec';g.fillRect(x+56,y-95,12,107);g.fillStyle='#ff5a4e';g.fillRect(x+56,y-20,12,6);
