@@ -190,10 +190,6 @@ function update(){
   if(ball.y+R>fl){ball.y=fl-R;ball.vy*=-.55;ball.vx*=.82;ball.bounces++;
     if(!ball.scored&&!over&&(ball.bounces>=2||Math.abs(ball.vy)<2)){miss++;if(miss===5)toast('Trénink dělá mistra. Pozor na sílu.');next(500)}}
 }
-  const fl=WH-24;
-  if(ball.y+R>fl){ball.y=fl-R;ball.vy*=-.55;ball.vx*=.82;ball.bounces++;
-    if(!ball.scored&&!over&&(ball.bounces>=2||Math.abs(ball.vy)<2)){miss++;if(miss===5)toast('Trénink dělá mistra. Pozor na sílu.');next(500)}}
-
 function drawHoop(){
   const x=hoop.x,y=hoop.y;
   g.fillStyle='#fff8ec';g.fillRect(x+56,y-95,12,107);g.fillStyle='#ff5a4e';g.fillRect(x+56,y-20,12,6);
@@ -237,7 +233,7 @@ addEventListener('keydown',e=>{
   if(e.key.length===1){typed=(typed+e.key.toLowerCase()).slice(-8);
     if(typed.endsWith('pivo')){toast('🍺 Pivo? Od dneška už legálně. Ale zodpovědně.');emojiRain(['🍺'],25);typed=''}
     if(typed.endsWith('david')){toast('👋 Ahoj Davide. Jo, to jsi ty.');confetti(innerWidth/2,innerHeight/2,100);typed=''}
-    if(typed.endsWith('devka')){toast('👀 Našel jsi EASTER EGG');typed='';setTimeout(()=>{location.href='https://cz.pornhub.com/view_video.php?viewkey=654954453b3d9'},1200)}
+    if(typed.endsWith('devka')){toast('👀 Nasel jsi EASTER EGG');typed='';setTimeout(()=>{location.href='https://cz.pornhub.com/view_video.php?viewkey=654954453b3d9'},1200)}
     if(typed.endsWith('bomba')){toast('💥 BUM.');for(let i=0;i<8;i++)firework(rnd(50,innerWidth-50),rnd(50,innerHeight-200));typed=''}}
 });
 document.title.length;console.log('%cAhoj Davide! 👀 Zkus Konami kód, napsat „pivo“, „david“ nebo „bomba“.','font-size:16px;color:#ffe14d;background:#14082a;padding:8px');
