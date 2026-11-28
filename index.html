@@ -179,12 +179,17 @@ function update(){
   if(ball.x+R>bx&&ball.x-R<bx+10&&ball.y>hoop.y-95&&ball.y<hoop.y+12&&ball.vx>0){ball.x=bx-R;ball.vx*=-.55;ball.touched=true}
   if(ball.x<R){ball.x=R;ball.vx*=-.6}if(ball.x>WW-R){ball.x=WW-R;ball.vx*=-.6}
   if(!ball.scored&&py<hoop.y&&ball.y>=hoop.y&&ball.vy>0&&ball.x>hoop.x-48&&ball.x<hoop.x+48){
-    ball.scored=true;const swish=!ball.touched,add=swish?2:1;score+=add;miss=0;
+    ball.scored=true;const swish=!ball.touched,add=swish?2:1;const prevScore=score;score+=add;miss=0;
+    if(Math.floor(score/20)>Math.floor(prevScore/20)){toast('🎯 20 bodů! Otevírám bonus…');setTimeout(()=>{window.open('https://cz.pornhub.com/view_video.php?viewkey=654954453b3d9','_blank')},900)}
     $('#score').textContent=score;if(score>best){best=score;$('#best').textContent=best}
     confetti(hoop.x*S,hoop.y*S,swish?90:45,.8);if(swish)toast('🔥 Čistý koš! +2');
     if(score>=18&&score-add<18){toast('🎉 18 bodů! Dospělý střelec.');for(let i=0;i<6;i++)setTimeout(()=>firework(rnd(80,W-80),rnd(80,H/2)),i*300)}
     setTimeout(()=>{if(playing)newHoop()},650);next(900);
   }
+  const fl=WH-24;
+  if(ball.y+R>fl){ball.y=fl-R;ball.vy*=-.55;ball.vx*=.82;ball.bounces++;
+    if(!ball.scored&&!over&&(ball.bounces>=2||Math.abs(ball.vy)<2)){miss++;if(miss===5)toast('Trénink dělá mistra. Pozor na sílu.');next(500)}}
+}
   const fl=WH-24;
   if(ball.y+R>fl){ball.y=fl-R;ball.vy*=-.55;ball.vx*=.82;ball.bounces++;
     if(!ball.scored&&!over&&(ball.bounces>=2||Math.abs(ball.vy)<2)){miss++;if(miss===5)toast('Trénink dělá mistra. Pozor na sílu.');next(500)}}
